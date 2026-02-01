@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden
+}
+.card{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  animation:popIn 1s ease
+}
+h1{color:#ff4d6d;font-size:2.5rem}
+.buttons{margin-top:30px;position:relative;height:80px}
+button{
+  padding:15px 35px;
+  font-size:1.2rem;
+  border-radius:50px;
+  border:none;
+  cursor:pointer;
+  transition:.3s
+}
+#yesBtn{
+  background:#ff4d6d;
+  color:white
+}
+#noBtn{
+  background:#ddd;
+  position:absolute;
+  left:55%
+}
+.message{
+  margin-top:20px;
+  font-size:1.5rem;
+  color:#ff4d6d;
+  display:none
+}
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite
+}
+@keyframes floatUp{
+  to{transform:translateY(-120vh);opacity:0}
+}
+@keyframes popIn{
+  from{transform:scale(.5);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Can you be my Valentine? 💘</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+  <div class="message" id="message">Yayyy!!! 🥰💞 I knew it!</div>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const message=document.getElementById("message");
+
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.transform=
+    `translate(${Math.random()*200-100}px,${Math.random()*150-75}px)`
+});
+
+yesBtn.addEventListener("click",()=>{
+  message.style.display="block";
+  yesBtn.style.display="none";
+  noBtn.style.display="none";
+});
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
